@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: common-calculator
+Version: 1.0.0
+Summary: Reusable calculator package shared by five FastAPI applications
+Requires-Python: >=3.9
