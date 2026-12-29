@@ -1,10 +1,10 @@
-
-"""FastAPI application for calculator operations in App1."""
+"""FastAPI calculator application with exception handling."""
 
 from fastapi import FastAPI, HTTPException
+
 from calculator import add, subtract, multiply, divide, power
 
-app = FastAPI(title="FastAPI app1", version="1.0.0")
+app = FastAPI(title="FastAPI App1", version="1.0.0")
 
 OPERATIONS = {
     "add": add,
@@ -17,33 +17,44 @@ OPERATIONS = {
 
 @app.get("/")
 def home():
-    """Return the application welcome message and documentation URL."""
-    return {"message": "Welcome to app1", "docs": "/docs", "port": 8009}
+    """Return the welcome message."""
+    return {"message": "Welcome to App1", "docs": "/docs", "port": 8003}
 
 
 @app.get("/calculate/{operation}")
 def calculate(operation: str, a: float, b: float):
-    """Perform the requested calculator operation."""
+    """Perform a calculation using exception handling."""
+
     function = OPERATIONS.get(operation.lower())
 
     if function is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Unsupported operation. Use: add, subtract, multiply, divide, power",
-        )
+        raise HTTPException(status_code=404, detail="Unsupported operation.")
 
     try:
+        # Perform calculation
         result = function(a, b)
+
     except ValueError as exc:
+        # Handle calculation errors
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    except OverflowError as exc:
+        # Handle overflow errors
         raise HTTPException(
-            status_code=400,
-            detail=str(exc),
+            status_code=400, detail="Calculation result is too large."
         ) from exc
 
-    return {
-        "app": "app1",
-        "operation": operation.lower(),
-        "a": a,
-        "b": b,
-        "result": result,
-    }
+    else:
+        # Execute when no exception occurs
+        return {
+            "app": "app1",
+            "operation": operation.lower(),
+            "a": a,
+            "b": b,
+            "result": result,
+            "message": "Calculation successful",
+        }
+
+    finally:
+        # Always execute
+        print("App1: Calculation request completed")

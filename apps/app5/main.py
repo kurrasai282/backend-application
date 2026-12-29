@@ -1,7 +1,9 @@
+"""FastAPI calculator application for App5."""
+
 from fastapi import FastAPI, HTTPException
 from calculator import add, subtract, multiply, divide, power
 
-app = FastAPI(title="FastAPI app5", version="1.0.0")
+app = FastAPI(title="FastAPI App5", version="1.0.0")
 
 OPERATIONS = {
     "add": add,
@@ -11,26 +13,43 @@ OPERATIONS = {
     "power": power,
 }
 
+
 @app.get("/")
 def home():
-    return {"message": "Welcome to app5", "docs": "/docs", "port": 8013}
+    return {"message": "Welcome to App5", "docs": "/docs", "port": 8013}
+
 
 @app.get("/calculate/{operation}")
 def calculate(operation: str, a: float, b: float):
+
     function = OPERATIONS.get(operation.lower())
+
     if function is None:
         raise HTTPException(
             status_code=404,
-            detail="Unsupported operation. Use: add, subtract, multiply, divide, power"
+            detail="Unsupported operation. Use: add, subtract, multiply, divide, power",
         )
+
     try:
         result = function(a, b)
+
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-    return {
-        "app": "app5",
-        "operation": operation.lower(),
-        "a": a,
-        "b": b,
-        "result": result
-    }
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    except OverflowError as exc:
+        raise HTTPException(
+            status_code=400, detail="Calculation result is too large."
+        ) from exc
+
+    else:
+        return {
+            "app": "app5",
+            "operation": operation.lower(),
+            "a": a,
+            "b": b,
+            "result": result,
+            "message": "Calculation successful",
+        }
+
+    finally:
+        print("App5: Calculation request completed")

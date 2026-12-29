@@ -1,7 +1,0 @@
-pyproject.toml
-calculator/__init__.py
-calculator/operations.py
-common_calculator.egg-info/PKG-INFO
-common_calculator.egg-info/SOURCES.txt
-common_calculator.egg-info/dependency_links.txt
-common_calculator.egg-info/top_level.txt

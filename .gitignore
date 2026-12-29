@@ -1,0 +1,27 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+sai/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Pytest cache
+.pytest_cache/
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# Generated package files
+*.egg-info/
+
+# IDE files
+.vscode/
+.idea/
