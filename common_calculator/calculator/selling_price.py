@@ -35,3 +35,30 @@ def calculate_selling_price(price: float, discount_percent: float) -> float:
 
     finally:
         print("Selling price calculation completed.")
+
+
+# Test cases
+try:
+    print("Selling Price:", calculate_selling_price(1000, 20))
+except (TypeError, ValueError) as exc:
+    print("Error:", exc)
+
+try:
+    print("Selling Price:", calculate_selling_price(500, 10))
+except (TypeError, ValueError) as exc:
+    print("Error:", exc)
+
+try:
+    print("Selling Price:", calculate_selling_price(100, 20))
+except (TypeError, ValueError) as exc:
+    print("Error:", exc)
+
+try:
+    print("Selling Price:", calculate_selling_price(-100, 20))
+except (TypeError, ValueError) as exc:
+    print("Error:", exc)
+
+try:
+    print("Selling Price:", calculate_selling_price(500, 120))
+except (TypeError, ValueError) as exc:
+    print("Error:", exc)

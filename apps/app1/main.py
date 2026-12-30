@@ -1,5 +1,8 @@
 """FastAPI calculator application with exception handling."""
 
+import math
+from typing import Any
+
 from fastapi import FastAPI, HTTPException
 
 from calculator import add, subtract, multiply, divide, power
@@ -22,7 +25,7 @@ def home():
 
 
 @app.get("/calculate/{operation}")
-def calculate(operation: str, a: float, b: float):
+def calculate(operation: str, a: Any, b: Any):
     """Perform a calculation using exception handling."""
 
     function = OPERATIONS.get(operation.lower())
@@ -31,21 +34,32 @@ def calculate(operation: str, a: float, b: float):
         raise HTTPException(status_code=404, detail="Unsupported operation.")
 
     try:
+        # Convert inputs into float
+        a = float(a)
+        b = float(b)
+
         # Perform calculation
         result = function(a, b)
 
-    except ValueError as exc:
-        # Handle calculation errors
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        # Detect floating-point overflow
+        if not math.isfinite(result):
+            raise OverflowError("Calculation result is too large.")
 
-    except OverflowError as exc:
-        # Handle overflow errors
+    except ZeroDivisionError as exc:
         raise HTTPException(
-            status_code=400, detail="Calculation result is too large."
+            status_code=400, detail=f"ZeroDivisionError: {exc}"
         ) from exc
 
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=f"ValueError: {exc}") from exc
+
+    except TypeError as exc:
+        raise HTTPException(status_code=400, detail=f"TypeError: {exc}") from exc
+
+    except OverflowError as exc:
+        raise HTTPException(status_code=400, detail=f"OverflowError: {exc}") from exc
+
     else:
-        # Execute when no exception occurs
         return {
             "app": "app1",
             "operation": operation.lower(),
@@ -56,5 +70,4 @@ def calculate(operation: str, a: float, b: float):
         }
 
     finally:
-        # Always execute
         print("App1: Calculation request completed")

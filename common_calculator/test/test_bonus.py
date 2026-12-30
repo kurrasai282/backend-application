@@ -1,4 +1,3 @@
-
 """Unit tests for selling price calculation."""
 
 import pytest

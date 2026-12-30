@@ -61,13 +61,13 @@ def test_divide():
 
 
 def test_divide_by_zero():
-    """Test division by zero raises ValueError."""
+    """Test division by zero raises ZeroDivisionError."""
     try:
         divide(10, 0)
-    except ValueError as exc:
+    except ZeroDivisionError as exc:
         assert str(exc) == "Cannot divide by zero"
     else:
-        pytest.fail("Expected ValueError was not raised.")
+        pytest.fail("Expected ZeroDivisionError was not raised.")
     finally:
         print("Division by zero test completed.")
 
